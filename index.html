@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LOKA RASA — Cita Rasa Lokal, Selera Universal. Temukan pilihan makanan dan minuman favorit, lihat katalog, dan pesan dengan mudah.">
+  <meta name="theme-color" content="#f8f3e9">
+  <title>LOKA RASA — Cita Rasa Lokal, Selera Universal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #6b4226;
+      --brown-dark: #432918;
+      --cream: #f8f3e9;
+      --cream-deep: #eee4d3;
+      --olive: #68734a;
+      --olive-dark: #4e5a35;
+      --ink: #29251f;
+      --muted: #756e64;
+      --white: #fff;
+      --line: rgba(67, 41, 24, .12);
+      --shadow: 0 18px 50px rgba(67, 41, 24, .10);
+      --radius: 22px;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); line-height: 1.65; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .section { padding: 100px 0; }
+    .section-kicker { color: var(--olive); font-size: .76rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 12px; }
+    .section-title { font: 700 clamp(2rem, 4vw, 3.35rem)/1.15 var(--serif); letter-spacing: -.035em; margin: 0; color: var(--brown-dark); }
+    .section-copy { color: var(--muted); max-width: 620px; margin: 16px auto 0; }
+    .section-heading { text-align: center; margin-bottom: 48px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 23px; border: 1px solid transparent; border-radius: 999px; font-weight: 700; font-size: .92rem; transition: .25s ease; }
+    .btn-primary { background: var(--brown); color: var(--white); box-shadow: 0 8px 20px rgba(107,66,38,.18); }
+    .btn-primary:hover { background: var(--brown-dark); transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(107,66,38,.3); color: var(--brown); background: transparent; }
+    .btn-outline:hover { background: var(--white); transform: translateY(-2px); }
+    .btn-olive { background: var(--olive); color: var(--white); }
+    .btn-olive:hover { background: var(--olive-dark); transform: translateY(-2px); }
+    .topbar { background: var(--brown-dark); color: rgba(255,255,255,.85); text-align: center; padding: 8px 15px; font-size: .76rem; letter-spacing: .04em; }
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(248,243,233,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 50% 50% 50% 12px; display: grid; place-items: center; background: var(--brown); color: var(--cream); font: 700 1.25rem var(--serif); transform: rotate(-8deg); }
+    .brand-name { font: 800 1.18rem var(--serif); letter-spacing: .09em; color: var(--brown-dark); line-height: 1.1; }
+    .brand-tag { display: block; color: var(--muted); font-size: .59rem; letter-spacing: .09em; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(15px, 2.1vw, 29px); }
+    .nav-links a { font-size: .85rem; font-weight: 600; color: #62594e; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--brown); }
+    .nav-cta { padding: 11px 19px; font-size: .82rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--brown); font-size: 1.35rem; }
+    .hero { padding: 64px 0 86px; overflow: hidden; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 55px; }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--olive); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 20px; }
+    .eyebrow:before { content: ""; width: 30px; height: 1px; background: var(--olive); }
+    h1 { font: 800 clamp(3rem, 6vw, 5.35rem)/1.04 var(--serif); color: var(--brown-dark); letter-spacing: -.055em; margin: 0; max-width: 610px; }
+    h1 em { color: var(--olive); font-style: normal; }
+    .hero-copy { max-width: 490px; color: var(--muted); font-size: 1.03rem; margin: 24px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 13px; margin-top: 35px; color: var(--muted); font-size: .8rem; }
+    .note-avatars { display: flex; }
+    .note-avatars span { width: 31px; height: 31px; border: 2px solid var(--cream); border-radius: 50%; display: grid; place-items: center; margin-left: -7px; background: var(--cream-deep); font-size: .78rem; }
+    .note-avatars span:first-child { margin-left: 0; }
+    .hero-visual { min-height: 510px; position: relative; }
+    .hero-photo { position: absolute; inset: 8px 22px 12px 34px; overflow: hidden; border-radius: 48% 48% 24px 24px; box-shadow: var(--shadow); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(31,23,16,.28)); }
+    .hero-sticker { position: absolute; z-index: 2; left: 0; bottom: 42px; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 18px; background: var(--olive); color: white; font: 700 1.05rem/1.25 var(--serif); transform: rotate(-10deg); box-shadow: 0 12px 28px rgba(48,58,31,.2); }
+    .hero-caption { position: absolute; z-index: 2; right: 0; bottom: 36px; padding: 15px 19px; background: rgba(255,255,255,.94); border-radius: 14px; box-shadow: var(--shadow); }
+    .hero-caption strong { display: block; color: var(--brown); font: 700 1rem var(--serif); }
+    .hero-caption small { color: var(--muted); font-size: .72rem; }
+    .trust-strip { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); padding: 25px 0; gap: 20px; }
+    .trust-item { display: flex; justify-content: center; align-items: center; gap: 11px; color: var(--brown); font-weight: 700; font-size: .9rem; }
+    .trust-icon { width: 38px; height: 38px; display: grid; place-items: center; background: var(--cream); border-radius: 50%; font-size: 1.05rem; }
+    .about-grid { display: grid; grid-template-columns: .95fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { position: relative; padding: 0 28px 28px 0; }
+    .about-visual img { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .about-badge { position: absolute; right: 0; bottom: 0; width: 155px; padding: 20px 17px; background: var(--olive); color: white; border-radius: 16px; text-align: center; }
+    .about-badge strong { display: block; font: 700 1.6rem var(--serif); }
+    .about-badge span { font-size: .75rem; }
+    .about-content .section-title { max-width: 500px; }
+    .about-content p { color: var(--muted); margin: 18px 0; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 25px 0 30px; }
+    .about-point { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: .86rem; color: var(--brown); }
+    .check { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #e5eadb; color: var(--olive); font-size: .75rem; }
+    .products-section { background: #f0e9dc; }
+    .product-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: -18px 0 35px; }
+    .filter-btn { border: 1px solid rgba(107,66,38,.2); background: transparent; color: var(--brown); padding: 9px 18px; border-radius: 99px; font-weight: 700; font-size: .82rem; transition: .2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--brown); color: white; border-color: var(--brown); }
+    .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+    .product-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(67,41,24,.06); transition: transform .25s, box-shadow .25s; }
+    .product-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .product-image { height: 205px; position: relative; overflow: hidden; background: var(--cream-deep); }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .product-card:hover .product-image img { transform: scale(1.06); }
+    .product-tag { position: absolute; top: 13px; left: 13px; padding: 6px 10px; border-radius: 99px; background: rgba(248,243,233,.94); color: var(--brown); font-size: .67rem; font-weight: 700; }
+    .product-info { padding: 17px 17px 18px; }
+    .product-info h3 { margin: 0; font: 700 1.1rem var(--serif); color: var(--brown-dark); }
+    .product-info p { min-height: 43px; margin: 7px 0 14px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--olive-dark); font-weight: 800; font-size: .95rem; }
+    .order-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brown); color: white; font-size: 1.15rem; transition: .2s; }
+    .order-icon:hover { background: var(--olive); transform: rotate(-10deg); }
+    .center-action { text-align: center; margin-top: 38px; }
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; grid-template-rows: 220px 220px; gap: 16px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 17px; cursor: pointer; background: var(--cream-deep); }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-item:after { content: "Lihat foto ↗"; position: absolute; left: 15px; bottom: 14px; color: white; font-size: .78rem; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.6); opacity: 0; transition: .2s; }
+    .gallery-item:hover:after { opacity: 1; }
+    .location-section { background: var(--brown-dark); color: white; }
+    .location-section .section-title { color: white; }
+    .location-section .section-kicker { color: #c8d0ae; }
+    .location-section .section-copy { color: rgba(255,255,255,.66); }
+    .location-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 42px; align-items: stretch; }
+    .location-info { display: flex; flex-direction: column; justify-content: center; }
+    .location-detail { display: flex; gap: 15px; margin: 24px 0 5px; }
+    .location-detail .detail-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; background: rgba(255,255,255,.1); border-radius: 50%; }
+    .location-detail strong { display: block; margin-bottom: 3px; }
+    .location-detail span { color: rgba(255,255,255,.68); font-size: .88rem; }
+    .map-frame { min-height: 390px; border: 8px solid rgba(255,255,255,.1); border-radius: 20px; overflow: hidden; background: #e8e3d8; }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 374px; border: 0; }
+    .contact-section { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: start; }
+    .contact-intro p { color: var(--muted); margin: 17px 0 25px; }
+    .contact-method { display: flex; gap: 13px; align-items: center; margin: 17px 0; }
+    .contact-method .detail-icon { width: 43px; height: 43px; display: grid; place-items: center; background: var(--cream-deep); color: var(--brown); border-radius: 50%; }
+    .contact-method strong { display: block; font-size: .9rem; }
+    .contact-method span { color: var(--muted); font-size: .82rem; }
+    .contact-form { padding: 32px; background: white; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .contact-form h3 { margin: 0 0 22px; font: 700 1.55rem var(--serif); color: var(--brown-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 7px; font-size: .8rem; font-weight: 700; color: var(--brown); }
+    .field input, .field textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; outline: none; color: var(--ink); background: #fdfbf7; transition: border .2s, box-shadow .2s; }
+    .field input:focus, .field textarea:focus { border-color: var(--olive); box-shadow: 0 0 0 3px rgba(104,115,74,.12); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: .73rem; margin: 12px 0 0; }
+    .cta-band { padding: 62px 0; background: var(--olive); color: white; text-align: center; }
+    .cta-band h2 { font: 700 clamp(1.8rem,4vw,2.8rem)/1.2 var(--serif); margin: 0; }
+    .cta-band p { color: rgba(255,255,255,.8); margin: 12px 0 24px; }
+    .cta-band .btn { background: white; color: var(--olive-dark); }
+    .footer { background: #2e2118; color: rgba(255,255,255,.75); padding: 58px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; }
+    .footer .brand-name { color: white; }
+    .footer .brand-tag { color: rgba(255,255,255,.55); }
+    .footer-about p { max-width: 290px; font-size: .82rem; color: rgba(255,255,255,.58); margin-top: 18px; }
+    .footer h4 { color: white; margin: 4px 0 17px; font-size: .9rem; }
+    .footer-links { display: grid; gap: 10px; font-size: .81rem; }
+    .footer-links a:hover { color: #d8c6a9; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; display: flex; justify-content: space-between; gap: 15px; font-size: .75rem; color: rgba(255,255,255,.48); }
+    .socials { display: flex; gap: 9px; margin-top: 17px; }
+    .socials a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.1); color: white; font-size: .8rem; }
+    .socials a:hover { background: var(--olive); }
+    .whatsapp-float { position: fixed; right: 23px; bottom: 23px; z-index: 90; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: white; background: #249b5b; box-shadow: 0 10px 25px rgba(0,0,0,.2); font-size: 1.6rem; transition: transform .2s; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }
+    .back-top { position: fixed; right: 29px; bottom: 93px; z-index: 80; width: 42px; height: 42px; border: 0; border-radius: 50%; color: var(--brown); background: white; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .2s; }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 25px; background: rgba(22,17,13,.9); }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: min(100%, 1000px); max-height: 85vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 22px; right: 25px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: white; color: var(--brown); font-size: 1.4rem; }
+    .toast { position: fixed; left: 50%; bottom: 25px; transform: translate(-50%, 20px); z-index: 300; padding: 12px 18px; border-radius: 99px; background: var(--brown-dark); color: white; font-size: .83rem; opacity: 0; pointer-events: none; transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 980px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .78rem; }
+      .nav-cta { display: none; }
+      .hero-grid { gap: 28px; }
+      .hero-visual { min-height: 440px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+      .footer-about { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 34px, 560px); }
+      .section { padding: 76px 0; }
+      .nav-wrap { min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 70px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 22px 18px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 15px 25px rgba(67,41,24,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 5px; font-size: .9rem; border-bottom: 1px solid var(--line); }
+      .hero { padding: 52px 0 66px; }
+      .hero-grid, .about-grid, .location-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 28px; }
+      h1 { font-size: clamp(2.8rem, 13vw, 4.3rem); }
+      .hero-copy { font-size: .95rem; }
+      .hero-visual { min-height: 390px; }
+      .hero-photo { inset: 0 12px 10px 23px; }
+      .hero-sticker { width: 105px; height: 105px; font-size: .87rem; bottom: 22px; }
+      .hero-caption { bottom: 19px; right: -2px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; gap: 18px 8px; }
+      .trust-item { justify-content: flex-start; font-size: .78rem; }
+      .about-grid { gap: 42px; }
+      .about-visual img { height: 350px; }
+      .product-grid { gap: 13px; }
+      .product-image { height: 155px; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: .98rem; }
+      .product-info p { font-size: .73rem; min-height: 50px; }
+      .price { font-size: .82rem; }
+      .order-icon { width: 32px; height: 32px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 150px 150px; gap: 10px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
+      .location-grid, .contact-grid { gap: 32px; }
+      .map-frame { min-height: 300px; }
+      .map-frame iframe { min-height: 284px; }
+      .contact-form { padding: 23px 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 28px); }
+      .brand-name { font-size: 1.05rem; }
+      .hero-actions .btn { padding: 12px 16px; font-size: .82rem; }
+      .hero-visual { min-height: 330px; }
+      .about-points { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product-image { height: 130px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Sajian pilihan dengan cita rasa istimewa · Pesan mudah melalui WhatsApp</div>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="LOKA RASA beranda">
+        <span class="brand-mark">L</span>
+        <span><span class="brand-name">LOKA RASA</span><span class="brand-tag">CITA RASA LOKAL</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#home" class="active">Home</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#produk">Produk</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#produk">Pesan Sekarang <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">Selamat datang di LOKA RASA</div>
+          <h1>Nikmati Kelezatan dalam <em>Setiap Sajian.</em></h1>
+          <p class="hero-copy">Temukan pilihan makanan dan minuman favorit dengan rasa istimewa, bahan berkualitas, dan harga yang bersahabat. Dibuat untuk menemani setiap momen baikmu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#produk">Jelajahi Produk <span>→</span></a>
+            <a class="btn btn-outline" href="#tentang">Kenali Kami</a>
+          </div>
+          <div class="hero-note">
+            <div class="note-avatars"><span>🍃</span><span>☕</span><span>🍽️</span></div>
+            <span>Rasa lokal, pengalaman yang berkesan.</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Hidangan makanan segar tersaji di meja">
+          </div>
+          <div class="hero-sticker">Dibuat dengan<br>sepenuh hati</div>
+          <div class="hero-caption"><strong>Lezat di setiap gigitan</strong><small>Temukan favoritmu hari ini</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Keunggulan Loka Rasa">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✿</span> Bahan Berkualitas</div>
+        <div class="trust-item"><span class="trust-icon">♡</span> Rasa Istimewa</div>
+        <div class="trust-item"><span class="trust-icon">✦</span> Harga Bersahabat</div>
+        <div class="trust-item"><span class="trust-icon">☻</span> Pelayanan Ramah</div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" alt="Suasana persiapan makanan di dapur">
+          <div class="about-badge"><strong>LOKA</strong><span>Rasa yang dekat di hati</span></div>
+        </div>
+        <div class="about-content reveal">
+          <p class="section-kicker">Cerita kami</p>
+          <h2 class="section-title">Menyajikan Rasa, Menghadirkan Cerita.</h2>
+          <p>LOKA RASA hadir sebagai konsep usaha kuliner yang mengangkat kekayaan cita rasa lokal dalam sajian yang akrab dan menyenangkan. Kami percaya, makanan bukan sekadar hidangan, tetapi juga bagian dari momen kebersamaan.</p>
+          <p>Dengan perhatian pada kualitas bahan, rasa, dan pelayanan, LOKA RASA ingin menjadi pilihan kuliner yang mudah dijangkau dan selalu dirindukan.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span> Bahan pilihan</div>
+            <div class="about-point"><span class="check">✓</span> Diolah dengan teliti</div>
+            <div class="about-point"><span class="check">✓</span> Harga bersahabat</div>
+            <div class="about-point"><span class="check">✓</span> Pelayanan hangat</div>
+          </div>
+          <a class="btn btn-outline" href="#kontak">Hubungi Kami <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="produk">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Pilihan untukmu</p>
+          <h2 class="section-title">Temukan Sajian Favoritmu</h2>
+          <p class="section-copy">Dari hidangan mengenyangkan hingga minuman menyegarkan, pilih yang paling sesuai dengan seleramu.</p>
+        </div>
+        <div class="product-tools" role="group" aria-label="Filter kategori produk">
+          <button class="filter-btn active" data-filter="semua">Semua</button>
+          <button class="filter-btn" data-filter="makanan">Makanan</button>
+          <button class="filter-btn" data-filter="minuman">Minuman</button>
+          <button class="filter-btn" data-filter="camilan">Camilan</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="makanan">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" alt="Nasi goreng spesial"><span class="product-tag">Favorit</span></div>
+            <div class="product-info"><h3>Nasi Goreng Spesial</h3><p>Nasi goreng gurih dengan racikan bumbu pilihan.</p><div class="product-bottom"><span class="price">Rp 22.000</span><button class="order-icon" data-product="Nasi Goreng Spesial" aria-label="Pesan Nasi Goreng Spesial">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="makanan">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80" alt="Mie goreng"><span class="product-tag">Pilihan</span></div>
+            <div class="product-info"><h3>Mie Goreng</h3><p>Mie dengan bumbu khas dan pelengkap yang lezat.</p><div class="product-bottom"><span class="price">Rp 18.000</span><button class="order-icon" data-product="Mie Goreng" aria-label="Pesan Mie Goreng">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="makanan">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80" alt="Ayam geprek"><span class="product-tag">Pedas nikmat</span></div>
+            <div class="product-info"><h3>Ayam Geprek</h3><p>Ayam renyah berpadu sambal yang menggugah selera.</p><div class="product-bottom"><span class="price">Rp 20.000</span><button class="order-icon" data-product="Ayam Geprek" aria-label="Pesan Ayam Geprek">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="camilan">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Pisang cokelat"><span class="product-tag">Manis</span></div>
+            <div class="product-info"><h3>Pisang Cokelat</h3><p>Camilan renyah dengan isian cokelat yang lumer.</p><div class="product-bottom"><span class="price">Rp 12.000</span><button class="order-icon" data-product="Pisang Cokelat" aria-label="Pesan Pisang Cokelat">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="minuman">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80" alt="Es teh manis"></div>
+            <div class="product-info"><h3>Es Teh Manis</h3><p>Teh pilihan dengan rasa manis dan kesegaran pas.</p><div class="product-bottom"><span class="price">Rp 6.000</span><button class="order-icon" data-product="Es Teh Manis" aria-label="Pesan Es Teh Manis">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="minuman">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=700&q=80" alt="Es jeruk segar"></div>
+            <div class="product-info"><h3>Es Jeruk</h3><p>Perasan jeruk segar untuk menemani harimu.</p><div class="product-bottom"><span class="price">Rp 8.000</span><button class="order-icon" data-product="Es Jeruk" aria-label="Pesan Es Jeruk">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="minuman">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Kopi susu"></div>
+            <div class="product-info"><h3>Kopi Susu</h3><p>Perpaduan kopi dan susu dengan rasa seimbang.</p><div class="product-bottom"><span class="price">Rp 15.000</span><button class="order-icon" data-product="Kopi Susu" aria-label="Pesan Kopi Susu">↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="minuman">
+            <div class="product-image"><img loading="lazy" src="https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=700&q=80" alt="Jus alpukat"></div>
+            <div class="product-info"><h3>Jus Alpukat</h3><p>Minuman alpukat lembut yang nikmat dan menyegarkan.</p><div class="product-bottom"><span class="price">Rp 16.000</span><button class="order-icon" data-product="Jus Alpukat" aria-label="Pesan Jus Alpukat">↗</button></div></div>
+          </article>
+        </div>
+        <div class="center-action"><a class="btn btn-primary" href="#kontak">Pesan Produk Favorit <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Sekilas LOKA RASA</p>
+          <h2 class="section-title">Galeri Kelezatan Kami</h2>
+          <p class="section-copy">Lihat lebih dekat sajian dan suasana yang menjadi bagian dari cerita LOKA RASA.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <div class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80" alt="Hidangan makanan berwarna"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="Secangkir kopi"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Hidangan pizza"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1551024506-0bcf9d4b6a3d?auto=format&fit=crop&w=700&q=80" alt="Hidangan pencuci mulut"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="Bahan makanan segar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location-section" id="lokasi">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info reveal">
+            <p class="section-kicker">Kunjungi kami</p>
+            <h2 class="section-title">Temukan Lokasi LOKA RASA</h2>
+            <p class="section-copy" style="margin:15px 0 10px">Kami ingin lebih dekat denganmu. Gunakan peta berikut untuk melihat area lokasi usaha.</p>
+            <div class="location-detail"><span class="detail-icon">⌖</span><div><strong>Alamat Usaha</strong><span>Alamat usaha akan diperbarui oleh pemilik UMKM.</span></div></div>
+            <div class="location-detail"><span class="detail-icon">◷</span><div><strong>Jam Operasional</strong><span>Senin – Minggu · 09.00 – 21.00 WIB (contoh)</span></div></div>
+            <a class="btn btn-olive" style="align-self:flex-start;margin-top:25px" href="https://www.google.com/maps" target="_blank" rel="noopener">Buka Google Maps ↗</a>
+          </div>
+          <div class="map-frame reveal">
+            <iframe title="Peta Google Maps - lokasi LOKA RASA" src="https://www.google.com/maps?q=Jakarta%2C%20Indonesia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="kontak">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-intro reveal">
+            <p class="section-kicker">Kami siap membantu</p>
+            <h2 class="section-title">Ada yang Ingin Kamu Tanyakan?</h2>
+            <p>Hubungi LOKA RASA untuk informasi produk, ketersediaan menu, maupun pemesanan. Kami akan dengan senang hati membantu.</p>
+            <div class="contact-method"><span class="detail-icon">☎</span><div><strong>WhatsApp</strong><span id="contactPhone">Nomor WhatsApp belum diatur</span></div></div>
+            <div class="contact-method"><span class="detail-icon">✉</span><div><strong>Email</strong><span>halo@lokarasa.example (contoh)</span></div></div>
+            <div class="contact-method"><span class="detail-icon">◎</span><div><strong>Instagram</strong><span>@lokarasa (contoh)</span></div></div>
+          </div>
+          <form class="contact-form reveal" id="contactForm">
+            <h3>Kirim Pesan</h3>
+            <div class="form-row">
+              <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" type="text" placeholder="Nama kamu" required minlength="2"></div>
+              <div class="field"><label for="phone">Nomor telepon</label><input id="phone" name="phone" type="tel" placeholder="08xxxxxxxxxx" required pattern="[0-9+() -]{8,18}"></div>
+            </div>
+            <div class="field"><label for="message">Pesan</label><textarea id="message" name="message" placeholder="Tuliskan pesan atau pesananmu..." required minlength="5"></textarea></div>
+            <button class="btn btn-primary" type="submit">Kirim melalui WhatsApp <span>↗</span></button>
+            <p class="form-note">Pesan akan disiapkan melalui WhatsApp. Pastikan nomor WhatsApp usaha sudah diatur pada kode website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Sudah Siap Menikmati Sajian Favoritmu?</h2>
+        <p>Temukan pilihanmu dan hubungi kami untuk melakukan pemesanan.</p>
+        <a class="btn" href="#produk">Lihat Pilihan Produk <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home"><span class="brand-mark">L</span><span><span class="brand-name">LOKA RASA</span><span class="brand-tag">CITA RASA LOKAL</span></span></a>
+          <p>Menghadirkan pilihan makanan dan minuman dengan cita rasa istimewa untuk menemani setiap momen kebersamaan.</p>
+          <div class="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="TikTok">♪</a></div>
+        </div>
+        <div><h4>Jelajahi</h4><div class="footer-links"><a href="#home">Home</a><a href="#tentang">Tentang Kami</a><a href="#produk">Produk</a><a href="#galeri">Galeri</a></div></div>
+        <div><h4>Informasi</h4><div class="footer-links"><a href="#lokasi">Lokasi</a><a href="#kontak">Kontak</a><a href="#produk">Pemesanan</a></div></div>
+        <div><h4>Jam Operasional</h4><div class="footer-links"><span>Senin – Minggu</span><span>09.00 – 21.00 WIB</span><span style="color:rgba(255,255,255,.45);font-size:.72rem">*Jam contoh, dapat diubah.</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> LOKA RASA. Seluruh hak cipta dilindungi.</span><span>Cita Rasa Lokal, Selera Universal.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#" aria-label="Hubungi melalui WhatsApp" title="Chat WhatsApp">◉</a>
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto"><button class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button><img id="lightboxImage" src="" alt="Pratinjau galeri"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // =========================================================
+    // KONFIGURASI UMKM — GANTI DATA INI DENGAN DATA SEBENARNYA
+    // Nomor WhatsApp gunakan format internasional tanpa tanda +.
+    // Contoh: 6281234567890
+    // =========================================================
+    const CONFIG = {
+      whatsappNumber: "6281234567890", // GANTI dengan nomor WhatsApp LOKA RASA
+      businessName: "LOKA RASA"
+    };
+
+    const whatsappUrl = (message) =>
+      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Filter produk berdasarkan kategori.
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        const category = button.dataset.filter;
+        document.querySelectorAll(".product-card").forEach(card => {
+          card.style.display = category === "semua" || card.dataset.category === category ? "" : "none";
+        });
+      });
+    });
+
+    // Pemesanan produk langsung melalui WhatsApp.
+    document.querySelectorAll(".order-icon").forEach(button => {
+      button.addEventListener("click", () => {
+        const product = button.dataset.product;
+        const message = `Halo ${CONFIG.businessName}, saya ingin memesan ${product}. Apakah produk tersedia?`;
+        window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+      });
+    });
+
+    // Tombol WhatsApp mengambang.
+    const floatButton = document.getElementById("whatsappFloat");
+    floatButton.href = whatsappUrl(`Halo ${CONFIG.businessName}, saya ingin bertanya mengenai produk yang tersedia.`);
+    floatButton.target = "_blank";
+    floatButton.rel = "noopener noreferrer";
+
+    // Form kontak: validasi browser lalu susun pesan WhatsApp.
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const text = `Halo ${CONFIG.businessName}, saya ${name} (${phone}).\n\n${message}`;
+      window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
+    });
+
+    // Lightbox galeri.
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeLightbox(); });
+
+    // Tombol kembali ke atas.
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 500));
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Animasi elemen saat masuk viewport.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Highlight navigasi sesuai bagian yang terlihat.
+    const sections = document.querySelectorAll("main section[id]");
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => navObserver.observe(section));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactPhone").textContent =
+      CONFIG.whatsappNumber === "6281234567890" ? "Silakan atur nomor WhatsApp usaha" : `+${CONFIG.whatsappNumber}`;
+
+    // Tampilkan pesan singkat bila tautan kontak masih memakai data contoh.
+    if (CONFIG.whatsappNumber === "6281234567890") {
+      floatButton.title = "Nomor contoh — ganti konfigurasi WhatsApp sebelum digunakan";
+    }
+  </script>
+</body>
+</html>
